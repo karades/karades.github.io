@@ -1,0 +1,16 @@
+{% for game in site.data.produkcje %}
+  <article class="production">
+    <h3>{{ game.title | escape }}</h3>
+    <dl>
+      <div><dt>Studio lub zespół</dt><dd>{{ game.studio | escape }}</dd></div>
+      <div><dt>Moja rola</dt><dd>{{ game.role | escape }}</dd></div>
+      <div><dt>Mój wkład</dt><dd>{{ game.contribution | escape }}</dd></div>
+    </dl>
+    {% if game.url %}<a class="text-link" href="{{ game.url | escape }}">Strona produkcji</a>{% endif %}
+  </article>
+{% else %}
+  <div class="production">
+    <h3>Produkcje, przy których pracowałem</h3>
+    <p class="production-note">Lista produkcji jest w przygotowaniu.</p>
+  </div>
+{% endfor %}

@@ -1,12 +1,20 @@
 {% for game in site.data.produkcje %}
   <article class="production">
+    {% if game.studio or game.period %}
+    <p class="meta">{{ game.studio | escape }}{% if game.studio and game.period %} · {% endif %}{{ game.period | escape }}</p>
+    {% endif %}
     <h3>{{ game.title | escape }}</h3>
-    <dl>
-      <div><dt>Studio lub zespół</dt><dd>{{ game.studio | escape }}</dd></div>
-      <div><dt>Moja rola</dt><dd>{{ game.role | escape }}</dd></div>
-      <div><dt>Mój wkład</dt><dd>{{ game.contribution | escape }}</dd></div>
-    </dl>
-    {% if game.url %}<a class="text-link" href="{{ game.url | escape }}">Strona produkcji</a>{% endif %}
+    {% if game.role %}<p class="production-role">{{ game.role | escape }}</p>{% endif %}
+    {% if game.contributions.size == 1 %}
+    <p class="production-note">{{ game.contributions.first | escape }}</p>
+    {% elsif game.contributions.size > 1 %}
+    <ul>
+      {% for contribution in game.contributions %}
+      <li>{{ contribution | escape }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if game.url %}<p><a class="text-link" href="{{ game.url | escape }}">Strona produkcji</a></p>{% endif %}
   </article>
 {% else %}
   <div class="production">
